@@ -1,0 +1,10 @@
+# Pairing doc pins — bump when recipes are re-validated against verasic-skills
+verasic-skills:
+  repo: Milkywayrules/verasic-skills
+  tested_skills:
+    verasic-fusion: "0.1.3"
+    verasic-deep-research: "0.1.3"
+    verasic-bugbot: "0.1.3"
+    verasic-git-commits: "0.1.3"
+    verasic-github-env: "0.1.3"
+    verasic-init: "0.1.3"
