@@ -1,5 +1,5 @@
 ---
-name: i-changed-my-mind
+name: dio-i-changed-my-mind
 description: Supersede a prior decision cleanly so conversation state stays coherent.
 disable-model-invocation: true
 ---

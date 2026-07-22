@@ -1,5 +1,5 @@
 ---
-name: ok-i-go-with-your-recommendations
+name: dio-ok-i-go-with-your-recommendations
 description: Proceed with the agent's prior recommendations without re-asking.
 disable-model-invocation: true
 ---

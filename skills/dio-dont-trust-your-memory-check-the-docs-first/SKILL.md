@@ -1,5 +1,5 @@
 ---
-name: dont-trust-your-memory-check-the-docs-first
+name: dio-dont-trust-your-memory-check-the-docs-first
 description: Before stating external facts, check official docs or repo sources — not training memory.
 disable-model-invocation: true
 ---

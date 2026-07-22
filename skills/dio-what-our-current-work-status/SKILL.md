@@ -1,5 +1,5 @@
 ---
-name: what-our-current-work-status
+name: dio-what-our-current-work-status
 description: Snapshot current work status from the conversation and active task context.
 disable-model-invocation: true
 ---

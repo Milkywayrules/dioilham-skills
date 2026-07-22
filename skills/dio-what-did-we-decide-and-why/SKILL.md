@@ -1,5 +1,5 @@
 ---
-name: what-did-we-decide-and-why
+name: dio-what-did-we-decide-and-why
 description: Extract decisions from the conversation — settled, rejected, and rationale.
 disable-model-invocation: true
 ---

@@ -1,5 +1,5 @@
 ---
-name: one-breath-recap
+name: dio-one-breath-recap
 description: Ultra-short context dump when a full work-status pass is too heavy.
 disable-model-invocation: true
 ---

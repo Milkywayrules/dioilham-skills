@@ -1,5 +1,5 @@
 ---
-name: park-this-for-later-with-enough-context
+name: dio-park-this-for-later-with-enough-context
 description: Defer a side topic with enough context to resume without re-discovery.
 disable-model-invocation: true
 ---

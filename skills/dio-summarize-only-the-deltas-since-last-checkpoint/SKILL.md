@@ -1,5 +1,5 @@
 ---
-name: summarize-only-the-deltas-since-last-checkpoint
+name: dio-summarize-only-the-deltas-since-last-checkpoint
 description: Incremental recap of what changed since the last status or decision checkpoint.
 disable-model-invocation: true
 ---

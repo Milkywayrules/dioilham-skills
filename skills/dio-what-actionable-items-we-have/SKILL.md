@@ -1,5 +1,5 @@
 ---
-name: what-actionable-items-we-have
+name: dio-what-actionable-items-we-have
 description: List open actionable items from the conversation, grouped by priority.
 disable-model-invocation: true
 ---

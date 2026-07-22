@@ -1,5 +1,5 @@
 ---
-name: what-assumptions-are-we-running-on
+name: dio-what-assumptions-are-we-running-on
 description: Inventory explicit assumptions so wrong priors do not compound.
 disable-model-invocation: true
 ---

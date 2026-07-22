@@ -1,5 +1,5 @@
 ---
-name: what-is-still-open-or-unresolved
+name: dio-what-is-still-open-or-unresolved
 description: List open questions, blockers, and items needing user input.
 disable-model-invocation: true
 ---

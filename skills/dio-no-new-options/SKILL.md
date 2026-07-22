@@ -1,5 +1,5 @@
 ---
-name: no-new-options
+name: dio-no-new-options
 description: Freeze the option space — refine the current plan only.
 disable-model-invocation: true
 ---

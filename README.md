@@ -1,6 +1,6 @@
 # dioilham-skills
 
-Personal Cursor slash skills — conversation shortcuts with enforced response shapes.
+Personal Cursor slash skills — conversation shortcuts with enforced response shapes. All skills use the `dio-*` prefix (parallel to `verasic-*`).
 
 [![skills.sh](https://skills.sh/b/Milkywayrules/dioilham-skills)](https://skills.sh/Milkywayrules/dioilham-skills)
 
@@ -8,19 +8,21 @@ Personal Cursor slash skills — conversation shortcuts with enforced response s
 
 | Slash | Purpose |
 | --- | --- |
-| `/ok-i-go-with-your-recommendations` | Proceed with prior recommendations — no re-pitch |
-| `/what-actionable-items-we-have` | Open items grouped by P0 / P1 / P2 |
-| `/what-our-current-work-status` | Snapshot: in progress / blocked / done / next |
-| `/what-did-we-decide-and-why` | Decisions, rejected options, rationale |
-| `/what-is-still-open-or-unresolved` | Open questions, blockers, deferrals |
-| `/stop-exploring-pick-one` | Force one pick when options keep looping |
-| `/what-assumptions-are-we-running-on` | Assumption inventory with confidence |
-| `/park-this-for-later-with-enough-context` | Park a tangent with resume context |
-| `/i-changed-my-mind` | Supersede a prior decision cleanly |
-| `/summarize-only-the-deltas-since-last-checkpoint` | Incremental recap since last checkpoint |
-| `/one-breath-recap` | Four-line ultra-short recap |
-| `/no-new-options` | Freeze scope — refine current plan only |
-| `/dont-trust-your-memory-check-the-docs-first` | Verify external facts from official sources |
+| `/dio-ok-i-go-with-your-recommendations` | Proceed with prior recommendations — no re-pitch |
+| `/dio-what-actionable-items-we-have` | Open items grouped by P0 / P1 / P2 |
+| `/dio-what-our-current-work-status` | Snapshot: in progress / blocked / done / next |
+| `/dio-what-did-we-decide-and-why` | Decisions, rejected options, rationale |
+| `/dio-what-is-still-open-or-unresolved` | Open questions, blockers, deferrals |
+| `/dio-stop-exploring-pick-one` | Force one pick when options keep looping |
+| `/dio-what-assumptions-are-we-running-on` | Assumption inventory with confidence |
+| `/dio-park-this-for-later-with-enough-context` | Park a tangent with resume context |
+| `/dio-i-changed-my-mind` | Supersede a prior decision cleanly |
+| `/dio-summarize-only-the-deltas-since-last-checkpoint` | Incremental recap since last checkpoint |
+| `/dio-one-breath-recap` | Four-line ultra-short recap |
+| `/dio-no-new-options` | Freeze scope — refine current plan only |
+| `/dio-dont-trust-your-memory-check-the-docs-first` | Verify external facts from official sources |
+
+Type `/dio-` in the slash picker to browse all macros.
 
 ## Pairing with Verasic skills
 
@@ -32,9 +34,9 @@ Macros here compose with [Milkywayrules/verasic-skills](https://github.com/Milky
 Example chain:
 
 ```text
-/dont-trust-your-memory-check-the-docs-first
+/dio-dont-trust-your-memory-check-the-docs-first
 /verasic-fusion composer grok, fusion, …
-/what-actionable-items-we-have
+/dio-what-actionable-items-we-have
 ```
 
 ## Install
@@ -62,19 +64,19 @@ Public GitHub repo + `skills/` layout — discoverable by `npx skills add` with 
 
 ```text
 skills/
-├── ok-i-go-with-your-recommendations/SKILL.md
-├── what-actionable-items-we-have/SKILL.md
-├── what-our-current-work-status/SKILL.md
-├── what-did-we-decide-and-why/SKILL.md
-├── what-is-still-open-or-unresolved/SKILL.md
-├── stop-exploring-pick-one/SKILL.md
-├── what-assumptions-are-we-running-on/SKILL.md
-├── park-this-for-later-with-enough-context/SKILL.md
-├── i-changed-my-mind/SKILL.md
-├── summarize-only-the-deltas-since-last-checkpoint/SKILL.md
-├── one-breath-recap/SKILL.md
-├── no-new-options/SKILL.md
-└── dont-trust-your-memory-check-the-docs-first/SKILL.md
+├── dio-ok-i-go-with-your-recommendations/SKILL.md
+├── dio-what-actionable-items-we-have/SKILL.md
+├── dio-what-our-current-work-status/SKILL.md
+├── dio-what-did-we-decide-and-why/SKILL.md
+├── dio-what-is-still-open-or-unresolved/SKILL.md
+├── dio-stop-exploring-pick-one/SKILL.md
+├── dio-what-assumptions-are-we-running-on/SKILL.md
+├── dio-park-this-for-later-with-enough-context/SKILL.md
+├── dio-i-changed-my-mind/SKILL.md
+├── dio-summarize-only-the-deltas-since-last-checkpoint/SKILL.md
+├── dio-one-breath-recap/SKILL.md
+├── dio-no-new-options/SKILL.md
+└── dio-dont-trust-your-memory-check-the-docs-first/SKILL.md
 references/
 └── pairing-with-verasic-skills.md
 verasic-compat.yaml

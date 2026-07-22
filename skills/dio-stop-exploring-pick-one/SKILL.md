@@ -1,5 +1,5 @@
 ---
-name: stop-exploring-pick-one
+name: dio-stop-exploring-pick-one
 description: Force a single choice when option exploration keeps looping.
 disable-model-invocation: true
 ---
