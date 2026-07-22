@@ -21,8 +21,20 @@ Personal Cursor slash skills — conversation shortcuts with enforced response s
 | `/dio-one-breath-recap` | Four-line ultra-short recap |
 | `/dio-no-new-options` | Freeze scope — refine current plan only |
 | `/dio-dont-trust-your-memory-check-the-docs-first` | Verify external facts from official sources |
+| `/dio-refine-prompt` | Refine a rough prompt for a downstream Cursor agent (light / rich / max) |
 
 Type `/dio-` in the slash picker to browse all macros.
+
+### Example — refine then run elsewhere
+
+```text
+/dio-refine-prompt rich
+build a CLI that validates yaml character specs and prints fusion lineage — should work offline, python3 only, exit codes for CI
+
+<agent asks numbered clarifiers if needed, then ## would add for approval>
+
+<copy the final fenced prompt into a new agent chat>
+```
 
 ## Pairing with Verasic skills
 
@@ -76,7 +88,8 @@ skills/
 ├── dio-summarize-only-the-deltas-since-last-checkpoint/SKILL.md
 ├── dio-one-breath-recap/SKILL.md
 ├── dio-no-new-options/SKILL.md
-└── dio-dont-trust-your-memory-check-the-docs-first/SKILL.md
+├── dio-dont-trust-your-memory-check-the-docs-first/SKILL.md
+└── dio-refine-prompt/SKILL.md
 references/
 └── pairing-with-verasic-skills.md
 verasic-compat.yaml
