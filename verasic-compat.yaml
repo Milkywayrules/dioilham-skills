@@ -7,4 +7,6 @@ verasic-skills:
     verasic-bugbot: "0.1.3"
     verasic-git-commits: "0.1.3"
     verasic-github-env: "0.1.3"
-    verasic-init: "0.1.3"
+    verasic-init: "0.1.8"
+    verasic-github-governance: "0.1.0"
+    verasic-github-governance-init: "0.1.0"
