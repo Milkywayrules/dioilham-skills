@@ -12,18 +12,29 @@ Verasic repos use **feature branches + pull requests**. Do not push directly to 
 
 ## Local hooks
 
+**Prerequisites:** commit-msg and `AGENTS.md` paths need Verasic skills installed locally (gitignored):
+
+```bash
+npx skills add Milkywayrules/verasic-skills
+bash .agents/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid
+```
+
+**Do not** run `npx skills add Milkywayrules/dioilham-skills` inside this source repo. That creates duplicate `.agents/skills/dio-*` copies alongside the canonical macros in committed `skills/`. When developing dio macros locally, use `./install.sh` to symlink into `$CURSOR_SKILLS_DIR` (default `~/.cursor/skills`).
+
+**`skills-lock.json`** is local-only (gitignored). Copies in your working tree may be stale after skill installs — regenerate with `npx skills add …` when needed, or delete the file and reinstall. Do not commit it.
+
 This repo uses [lefthook](https://github.com/evilmartians/lefthook) for local enforcement:
 
-- **pre-commit** — governance checks (`.github/verasic-governance/hooks/pre-commit`)
-- **pre-push** — blocks direct pushes to the default branch
+- **pre-commit** — governance reminder on the default branch (**warn-only**; always exits 0)
+- **pre-push** — blocks direct pushes to the default branch (soft enforcement)
 - **commit-msg** — verasic commit message convention (strip attribution trailers, style floor)
 
 After clone, install lefthook and register hooks (required — hooks do not run until this step):
 
 ```bash
-# install lefthook (pick one)
-go install github.com/evilmartians/lefthook@latest   # or brew install lefthook, etc.
-lefthook install
+bun install && bunx lefthook install   # pinned in package.json
+# or: go install github.com/evilmartians/lefthook/v2@latest && lefthook install
+# or: brew install lefthook && lefthook install
 ```
 
 Without `lefthook install`, pre-commit, pre-push, and commit-msg checks are **not** active locally. CI still runs the **`ci`** check on PRs.
@@ -37,6 +48,8 @@ VERASIC_GOVERNANCE_BYPASS=1 git push origin main
 ## CI
 
 The required status check name is **`ci`**. Do not rename the job without updating governance docs and OpenTofu.
+
+The workflow runs real skill hygiene checks (every `skills/*/SKILL.md` exists; frontmatter `name:` matches its directory) — not lint/test stubs.
 
 ## Hard protection
 

@@ -1,6 +1,8 @@
-# Verasic governance — lefthook standard for new repos
-# Hooks are copied to .github/verasic-governance/hooks/ by bootstrap-repo.sh
-# commit-msg: run wire-hooks.sh after verasic-git-commits is installed (verasic-init)
+# Verasic governance — lefthook standard (wired after verasic-github-governance install)
+# pre-commit / pre-push: .github/verasic-governance/hooks/ populated by
+#   .agents/skills/verasic-github-governance/scripts/bootstrap-repo.sh (verasic-init wire-hooks)
+# commit-msg: .agents/skills/verasic-git-commits/hooks/commit-msg via
+#   .agents/skills/verasic-github-governance/scripts/wire-hooks.sh (not a repo-root script)
 
 pre-commit:
   commands:
