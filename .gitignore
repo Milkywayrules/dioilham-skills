@@ -1,7 +1,10 @@
 # Consumer install artifacts (from npx skills add in this repo)
 .agents/
+.cursor/
 skills-lock.json
 
 # agent harness secrets
 .github-agent.local
 .env.local
+!.env.example
+!.envrc
