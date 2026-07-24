@@ -75,19 +75,6 @@ npx skills add Milkywayrules/dioilham-skills -g   # global
 
 Public GitHub repo + `skills/` layout — discoverable by `npx skills add` with no separate publish step.
 
-### Verasic harness (cursor-hybrid)
-
-After cloning, install Verasic skills and wire repo-local harness (gitignored `.agents/skills/` + `.cursor/`):
-
-```bash
-npx skills add Milkywayrules/verasic-skills
-bash .agents/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid
-bash scripts/patch-cursor-hybrid-paths.sh   # upstream UX uses .cursor/skills/; we use .agents/skills/
-bun install && bunx lefthook install
-```
-
-Verify: `bash .agents/skills/verasic-init/scripts/init.sh --verify`
-
 ## Layout
 
 ```text
@@ -112,6 +99,4 @@ references/
 └── pairing-with-verasic-skills.md
 verasic-compat.yaml
 install.sh
-scripts/
-└── patch-cursor-hybrid-paths.sh   # post-init path fix for cursor-hybrid
 ```

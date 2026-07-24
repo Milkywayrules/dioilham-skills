@@ -22,12 +22,9 @@ After clone, install lefthook and register hooks (required — hooks do not run 
 
 ```bash
 # install lefthook (pick one)
-bun install && bunx lefthook install                    # this repo (package.json devDependency)
 go install github.com/evilmartians/lefthook@latest   # or brew install lefthook, etc.
 lefthook install
 ```
-
-For **cursor-hybrid** harness setup after clone, also run `bash scripts/patch-cursor-hybrid-paths.sh` once after `verasic-init --yes --profile cursor-hybrid` (see README).
 
 Without `lefthook install`, pre-commit, pre-push, and commit-msg checks are **not** active locally. CI still runs the **`ci`** check on PRs.
 
