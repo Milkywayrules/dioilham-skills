@@ -15,9 +15,10 @@ Version pins live in [verasic-compat.yaml](../verasic-compat.yaml). Re-check whe
 | verasic-bugbot | 0.1.3 |
 | verasic-git-commits | 0.1.3 |
 | verasic-github-env | 0.1.3 |
-| verasic-init | 0.1.9 |
-| verasic-github-governance | 0.1.0 |
-| verasic-github-governance-init | 0.1.0 |
+| verasic-init | 0.1.11 |
+| verasic-github-governance | 0.1.1 |
+| verasic-github-governance-init | 0.1.1 |
+| verasic-agent-disclosure | 0.1.8 |
 
 Source: each skill's `VERSION` file after `npx skills add Milkywayrules/verasic-skills`.
 
@@ -65,7 +66,9 @@ Source: each skill's `VERSION` file after `npx skills add Milkywayrules/verasic-
 ```text
 /dio-dont-trust-your-memory-check-the-docs-first
 
-/verasic-fusion composer grok, fusion,
+/verasic-fusion
+mode: fusion
+models: composer-2.5-fast, gemini-3-flash
 <question — external claims must stay verified or labeled unverified>
 ```
 
@@ -81,7 +84,10 @@ languages: en
 
 # if ## unverified or ## gaps remain — see verasic-deep-research fusion-handoff.md
 
-/verasic-fusion composer grok, fusion, template: brief-research,
+/verasic-fusion
+mode: fusion
+models: composer-2.5-fast, gemini-3-flash
+template: brief-research
 <gaps from research deliverable — opinion only, not verified fact>
 ```
 

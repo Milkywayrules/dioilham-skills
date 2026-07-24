@@ -12,6 +12,7 @@ pre-push:
     governance-pre-push:
       run: bash .github/verasic-governance/hooks/pre-push {1}
 
-# commit-msg wired by wire-hooks.sh when verasic-git-commits is present:
-#   .agents/skills/verasic-git-commits/hooks/commit-msg (preferred)
-#   .cursor/skills/verasic-git-commits/hooks/commit-msg
+commit-msg:
+  commands:
+    verasic-commit-msg:
+      run: bash .agents/skills/verasic-git-commits/hooks/commit-msg {1}

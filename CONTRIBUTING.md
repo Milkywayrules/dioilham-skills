@@ -12,7 +12,23 @@ Verasic repos use **feature branches + pull requests**. Do not push directly to 
 
 ## Local hooks
 
-This repo uses [lefthook](https://github.com/evilmartians/lefthook) to block direct pushes to the default branch. Break-glass only:
+This repo uses [lefthook](https://github.com/evilmartians/lefthook) for local enforcement:
+
+- **pre-commit** — governance checks (`.github/verasic-governance/hooks/pre-commit`)
+- **pre-push** — blocks direct pushes to the default branch
+- **commit-msg** — verasic commit message convention (strip attribution trailers, style floor)
+
+After clone, install lefthook and register hooks (required — hooks do not run until this step):
+
+```bash
+# install lefthook (pick one)
+go install github.com/evilmartians/lefthook@latest   # or brew install lefthook, etc.
+lefthook install
+```
+
+Without `lefthook install`, pre-commit, pre-push, and commit-msg checks are **not** active locally. CI still runs the **`ci`** check on PRs.
+
+Break-glass only (pre-push bypass):
 
 ```bash
 VERASIC_GOVERNANCE_BYPASS=1 git push origin main

@@ -41,13 +41,16 @@ build a CLI that validates yaml character specs and prints fusion lineage — sh
 Macros here compose with [Milkywayrules/verasic-skills](https://github.com/Milkywayrules/verasic-skills) (fusion, deep-research, bugbot, git-commits, etc.).
 
 - Full matrix and copy-paste recipes: [references/pairing-with-verasic-skills.md](references/pairing-with-verasic-skills.md)
-- Version pins: [verasic-compat.yaml](verasic-compat.yaml) (currently **0.1.3** per skill)
+- Version pins: [verasic-compat.yaml](verasic-compat.yaml) — per-skill versions (see file; most core skills at **0.1.3**, init/governance/disclosure pinned separately)
 
 Example chain:
 
 ```text
 /dio-dont-trust-your-memory-check-the-docs-first
-/verasic-fusion composer grok, fusion, …
+/verasic-fusion
+mode: fusion
+models: composer-2.5-fast, gemini-3-flash
+<question>
 /dio-what-actionable-items-we-have
 ```
 
@@ -75,7 +78,7 @@ Public GitHub repo + `skills/` layout — discoverable by `npx skills add` with 
 ## Layout
 
 ```text
-skills/
+skills/                          # dio-* macros (committed)
 ├── dio-ok-i-go-with-your-recommendations/SKILL.md
 ├── dio-what-actionable-items-we-have/SKILL.md
 ├── dio-what-our-current-work-status/SKILL.md
@@ -90,6 +93,8 @@ skills/
 ├── dio-no-new-options/SKILL.md
 ├── dio-dont-trust-your-memory-check-the-docs-first/SKILL.md
 └── dio-refine-prompt/SKILL.md
+.cursor/                         # Cursor harness (gitignored; from verasic-init)
+.agents/skills/                  # Verasic skills install here (gitignored)
 references/
 └── pairing-with-verasic-skills.md
 verasic-compat.yaml
