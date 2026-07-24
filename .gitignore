@@ -7,8 +7,12 @@ skills-lock.json
 .env
 .env.*
 !.env.example
+.env.local
 .github-agent.local
 !.envrc
+
+# verasic-agent-disclosure red-team run artifacts
+.verasic-agent-disclosure-runs/
 
 # dependencies
 node_modules/
