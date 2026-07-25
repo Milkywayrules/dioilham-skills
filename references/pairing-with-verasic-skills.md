@@ -8,25 +8,16 @@ Version pins live in [verasic-compat.yaml](../verasic-compat.yaml). Re-check whe
 
 ## Version pins (tested against)
 
-| Verasic skill | VERSION |
-| --- | --- |
-| verasic-fusion | 0.1.3 |
-| verasic-deep-research | 0.1.3 |
-| verasic-bugbot | 0.1.3 |
-| verasic-git-commits | 0.1.3 |
-| verasic-github-env | 0.1.3 |
-| verasic-init | 0.1.11 |
-| verasic-github-governance | 0.1.1 |
-| verasic-github-governance-init | 0.1.1 |
-| verasic-agent-disclosure | 0.1.8 |
+Authoritative pins live in [verasic-compat.yaml](../verasic-compat.yaml) only — do not duplicate version numbers in this doc or README.
 
-Source: each skill's `VERSION` file after `npx skills add Milkywayrules/verasic-skills`.
+After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's `VERSION` file and align `verasic-compat.yaml` (pins differ per skill; there is no single bundle tag for the whole matrix).
 
 ## Layer model
 
 | Layer | dioilham macro | Verasic skill | Role |
 | --- | --- | --- | --- |
 | Quick verify | `/dio-dont-trust-your-memory-check-the-docs-first` | — | One external claim, one source check |
+| Prompt prep | `/dio-refine-prompt` | — | Refine rough draft into copy-paste agent prompt (light / rich / max) |
 | Deep verify | — | `/verasic-deep-research` | Ledger, tiers, confidence, drill-down |
 | Perspectives | — | `/verasic-fusion` | Multi-model exploration (readonly) |
 | State | `/dio-what-our-current-work-status`, `/dio-one-breath-recap` | — | Checkpoint mid long runs |
@@ -39,17 +30,18 @@ Source: each skill's `VERSION` file after `npx skills add Milkywayrules/verasic-
 | Defer | `/dio-park-this-for-later-with-enough-context` | — | Park tangents |
 | Deltas | `/dio-summarize-only-the-deltas-since-last-checkpoint` | — | Incremental recap |
 | Review | — | `/verasic-bugbot` | Pre-commit diff review |
-| Commits | — | `/verasic-git-commits` | Message convention + audit |
+| Commits | — | `/verasic-git-commits-convention`, `/verasic-git-commits-audit` | Message convention + audit |
 
 **Boundaries**
 
-- Fusion is not verify-before-cite. Deep research is not multi-model opinion. See `verasic-deep-research@0.1.3` → `references/fusion-handoff.md` for the official research → fusion handoff.
+- Fusion is not verify-before-cite. Deep research is not multi-model opinion. See verasic-deep-research → `references/fusion-handoff.md` for the official research → fusion handoff (pin in [verasic-compat.yaml](../verasic-compat.yaml)).
 - dioilham macros do not mutate the repo. Switch to Agent mode (or implementer subagents) after `/dio-ok-i-go-with-your-recommendations`.
 
 ## Pairing matrix
 
 | After / before | Verasic skill | Why |
 | --- | --- | --- |
+| Before downstream agent | `/dio-refine-prompt` | Turn a rough goal into a scoped, copy-paste prompt for another chat |
 | Before fusion | `/dio-dont-trust-your-memory-check-the-docs-first` | Ground external facts so subagents do not inherit wrong priors |
 | Before deep-research | `/dio-dont-trust-your-memory-check-the-docs-first` | Optional scoping check on tool/API claims |
 | After deep-research gaps | `/verasic-fusion` + `template: brief-research` | Opinion on unverified gaps — not facts |
@@ -119,7 +111,7 @@ template: brief-research
 Optional order when several layers apply:
 
 ```text
-dio docs-check → verasic deep-research → verasic fusion → dio decide → dio actionable → dio proceed
+dio docs-check → dio refine-prompt → verasic deep-research → verasic fusion → dio decide → dio actionable → dio proceed
 ```
 
 Each step is optional. Skip layers that do not apply.
@@ -127,5 +119,5 @@ Each step is optional. Skip layers that do not apply.
 ## Maintenance
 
 1. After `npx skills update` or a verasic-skills release, read each skill's `VERSION` file.
-2. Update [verasic-compat.yaml](../verasic-compat.yaml) and the table above in the same commit.
+2. Update [verasic-compat.yaml](../verasic-compat.yaml) in the same commit (single source of truth for pins).
 3. Re-read pairing recipes only if release notes mention fusion or research protocol changes.

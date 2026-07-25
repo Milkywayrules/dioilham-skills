@@ -1,4 +1,5 @@
 # verasic-governance-ci: managed
+# Required final job name: ci (branch protection / governance)
 name: ci
 
 on:
@@ -11,37 +12,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  setup:
-    name: setup
+  skill-hygiene:
+    name: skill-hygiene
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Record workspace
-        run: echo "workspace=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
-
-  lint:
-    name: lint
-    needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Lint stub
-        run: echo "lint stub — replace with project linter"
-
-  test:
-    name: test
-    needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Test stub
-        run: echo "test stub — replace with project test runner"
+      - name: Validate committed dio skills
+        run: bash .github/scripts/validate-skills.sh
 
   ci:
     name: ci
-    needs: [lint, test]
+    needs: [skill-hygiene]
     runs-on: ubuntu-latest
     steps:
       - name: Summary
         run: |
-          echo "ci job green — required status check name for branch protection"
+          echo "ci green — skill hygiene passed (skills/*/SKILL.md present; frontmatter name matches directory)"
