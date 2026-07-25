@@ -30,11 +30,11 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 | Defer | `/dio-park-this-for-later-with-enough-context` | — | Park tangents |
 | Deltas | `/dio-summarize-only-the-deltas-since-last-checkpoint` | — | Incremental recap |
 | Review | — | `/verasic-bugbot` | Pre-commit diff review |
-| Commits | — | `/verasic-git-commits` | Message convention + audit |
+| Commits | — | `/verasic-git-commits-convention`, `/verasic-git-commits-audit` | Message convention + audit |
 
 **Boundaries**
 
-- Fusion is not verify-before-cite. Deep research is not multi-model opinion. See `verasic-deep-research@0.1.3` → `references/fusion-handoff.md` for the official research → fusion handoff.
+- Fusion is not verify-before-cite. Deep research is not multi-model opinion. See verasic-deep-research → `references/fusion-handoff.md` for the official research → fusion handoff (pin in [verasic-compat.yaml](../verasic-compat.yaml)).
 - dioilham macros do not mutate the repo. Switch to Agent mode (or implementer subagents) after `/dio-ok-i-go-with-your-recommendations`.
 
 ## Pairing matrix

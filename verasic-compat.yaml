@@ -2,12 +2,14 @@
 verasic-skills:
   repo: Milkywayrules/verasic-skills
   tested_skills:
-    verasic-fusion: "0.1.3"
-    verasic-deep-research: "0.1.3"
-    verasic-bugbot: "0.1.3"
-    verasic-git-commits: "0.1.3"
-    verasic-github-env: "0.1.3"
-    verasic-init: "0.1.11"
-    verasic-github-governance: "0.1.1"
-    verasic-github-governance-init: "0.1.1"
-    verasic-agent-disclosure: "0.1.8"
+    verasic-fusion: "0.2.0"
+    verasic-deep-research: "0.2.0"
+    verasic-bugbot: "0.2.0"
+    verasic-git-commits-convention: "0.2.0"
+    verasic-git-commits-audit: "0.2.0"
+    verasic-github-cli-init: "0.2.0"
+    verasic-init: "0.2.2"
+    verasic-github-governance: "0.2.0"
+    verasic-github-governance-init: "0.2.0"
+    verasic-agent-disclosure: "0.2.0"
+    verasic-secbot: "0.2.0"

@@ -5,23 +5,24 @@ Verasic repos use **feature branches + pull requests**. Do not push directly to 
 ## Workflow
 
 1. Branch from `main`: `git checkout -b feat/my-change`
-2. Commit with [Conventional Commits](https://www.conventionalcommits.org/) style (see verasic-git-commits skill)
+2. Commit with [Conventional Commits](https://www.conventionalcommits.org/) style (see verasic-git-commits-convention skill)
 3. Push the branch and open a PR
 4. Wait for the **`ci`** check to pass
 5. Merge after review
 
 ## Local hooks
 
-**Prerequisites:** commit-msg and `AGENTS.md` paths need Verasic skills installed locally (gitignored):
+**Prerequisites:** Verasic harness (`.agents/skills/verasic-*`, `.cursor/`) is **gitignored** — install after clone:
 
 ```bash
 npx skills add Milkywayrules/verasic-skills
 bash .agents/skills/verasic-init/scripts/init.sh --yes --profile cursor-hybrid
+bun install && bunx lefthook install
 ```
 
 **Do not** run `npx skills add Milkywayrules/dioilham-skills` inside this source repo. That creates duplicate `.agents/skills/dio-*` copies alongside the canonical macros in committed `skills/`. When developing dio macros locally, use `./install.sh` to symlink into `$CURSOR_SKILLS_DIR` (default `~/.cursor/skills`).
 
-**`skills-lock.json`** is local-only (gitignored). Copies in your working tree may be stale after skill installs — regenerate with `npx skills add …` when needed, or delete the file and reinstall. Do not commit it.
+Verasic skill version pins: [verasic-compat.yaml](verasic-compat.yaml) is the source of truth. **`skills-lock.json`** is local-only (gitignored) — regenerate with `npx skills add …` when needed; do not commit it.
 
 This repo uses [lefthook](https://github.com/evilmartians/lefthook) for local enforcement:
 
@@ -49,7 +50,7 @@ VERASIC_GOVERNANCE_BYPASS=1 git push origin main
 
 The required status check name is **`ci`**. Do not rename the job without updating governance docs and OpenTofu.
 
-The workflow runs real skill hygiene checks (every `skills/*/SKILL.md` exists; frontmatter `name:` matches its directory) — not lint/test stubs.
+The workflow runs skill hygiene checks (every `skills/*/SKILL.md` exists; frontmatter `name:` matches its directory).
 
 ## Hard protection
 

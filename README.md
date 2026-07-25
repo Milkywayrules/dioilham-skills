@@ -63,7 +63,7 @@ Canonical source of truth for dio macros is committed **`skills/`** only. Pick t
 | **Consumer** — use macros in your project | `npx skills add Milkywayrules/dioilham-skills` | Project-local install (default). Public GitHub repo + `skills/` layout — discoverable by the skills CLI with no separate publish step. |
 | **Consumer** — global install | `npx skills add Milkywayrules/dioilham-skills -g` | **verified** — `-g` / `--global` installs to user-level agent dirs ([vercel-labs/skills](https://github.com/vercel-labs/skills)). |
 | **Local dev** — edit dio macros with live symlinks | `./install.sh` | Symlinks each `skills/dio-*` into `$CURSOR_SKILLS_DIR` (default `~/.cursor/skills`). Override: `CURSOR_SKILLS_DIR=~/.cursor/skills ./install.sh`. |
-| **Contributor** — hooks, governance, commit-msg | See [CONTRIBUTING.md](CONTRIBUTING.md) | Verasic skills + `init.sh --yes --profile cursor-hybrid`, then `bun install && bunx lefthook install`. Do **not** run `npx skills add Milkywayrules/dioilham-skills` inside this source repo. |
+| **Contributor** — hooks, governance, commit-msg | See [CONTRIBUTING.md](CONTRIBUTING.md) | Install Verasic harness + `bun install && bunx lefthook install`. Do **not** run `npx skills add Milkywayrules/dioilham-skills` inside this source repo. |
 
 ```bash
 # Consumer (project)
@@ -97,7 +97,7 @@ skills/                          # dio-* macros (committed)
 ├── dio-dont-trust-your-memory-check-the-docs-first/SKILL.md
 └── dio-refine-prompt/SKILL.md
 .cursor/                         # Cursor harness (gitignored; from verasic-init)
-.agents/skills/                  # Verasic skills install here (gitignored)
+.agents/skills/                  # Verasic skills (gitignored; from npx skills add)
 references/
 └── pairing-with-verasic-skills.md
 verasic-compat.yaml
