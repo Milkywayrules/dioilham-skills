@@ -1,0 +1,16 @@
+{
+  "name": "dioilham",
+  "description": "dio-* conversation macros by Dio Ilham",
+  "owner": {
+    "name": "Dio Ilham",
+    "url": "https://github.com/Milkywayrules"
+  },
+  "plugins": [
+    {
+      "name": "dioilham-skills",
+      "source": "./",
+      "description": "Conversation macros with enforced response shapes: recap, decisions, open items, scope control, docs check, and prompt refinement.",
+      "category": "productivity"
+    }
+  ]
+}

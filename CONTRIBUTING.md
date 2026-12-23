@@ -50,7 +50,7 @@ VERASIC_GOVERNANCE_BYPASS=1 git push origin main
 
 The required status check name is **`ci`**. Do not rename the job without updating governance docs and OpenTofu.
 
-The workflow runs skill hygiene checks (every `skills/*/SKILL.md` exists; frontmatter `name:` matches its directory).
+The workflow runs skill hygiene checks (every `skills/*/SKILL.md` exists; frontmatter `name:` matches its directory) and validates the Claude Code plugin manifests with `claude plugin validate`.
 
 ## Hard protection
 

@@ -1,10 +1,11 @@
 ---
 name: dio-refine-prompt
-description: Refine a rough prompt for a downstream Cursor agent — interactive clarifying rounds when needed, then one copy-paste-ready final prompt. Modes light (default), rich, or max.
+description: Refine a rough prompt for a downstream coding agent (Cursor, Claude Code, …) — interactive clarifying rounds when needed, then one copy-paste-ready final prompt. Modes light (default), rich, or max.
+argument-hint: "[light|rich|max] <rough draft>"
 disable-model-invocation: true
 ---
 
-Refine a rough prompt so another Cursor agent can execute it without guessing. Chat only — **no tools, no file edits, no executing downstream work**.
+Refine a rough prompt so another agent can execute it without guessing. Chat only — **no tools, no file edits, no executing downstream work**.
 
 ## Invoke
 

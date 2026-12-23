@@ -1,6 +1,6 @@
 # dioilham-skills
 
-Personal Cursor slash skills — conversation shortcuts with enforced response shapes. All skills use the `dio-*` prefix (parallel to `verasic-*`).
+Personal slash skills for Cursor and Claude Code — conversation shortcuts with enforced response shapes. All skills use the `dio-*` prefix (parallel to `verasic-*`).
 
 [![skills.sh](https://skills.sh/b/Milkywayrules/dioilham-skills)](https://skills.sh/Milkywayrules/dioilham-skills)
 
@@ -21,9 +21,9 @@ Personal Cursor slash skills — conversation shortcuts with enforced response s
 | `/dio-one-breath-recap` | Four-line ultra-short recap |
 | `/dio-no-new-options` | Freeze scope — refine current plan only |
 | `/dio-dont-trust-your-memory-check-the-docs-first` | Verify external facts from official sources |
-| `/dio-refine-prompt` | Refine a rough prompt for a downstream Cursor agent (light / rich / max) |
+| `/dio-refine-prompt` | Refine a rough prompt for a downstream coding agent (light / rich / max) |
 
-Type `/dio-` in the slash picker to browse all macros.
+Type `/dio-` in the slash picker to browse all macros. In Claude Code the full name is `/dioilham-skills:dio-…`; the short `/dio-…` form works too, unless another command already uses that name.
 
 ### Example — refine then run elsewhere
 
@@ -60,6 +60,7 @@ Canonical source of truth for dio macros is committed **`skills/`** only. Pick t
 
 | Role | How | Notes |
 | --- | --- | --- |
+| **Consumer** — Claude Code plugin | `/plugin install dioilham-skills --marketplace Milkywayrules/dioilham-skills` | See [Claude Code](#claude-code). |
 | **Consumer** — use macros in your project | `npx skills add Milkywayrules/dioilham-skills` | Project-local install (default). Public GitHub repo + `skills/` layout — discoverable by the skills CLI with no separate publish step. |
 | **Consumer** — global install | `npx skills add Milkywayrules/dioilham-skills -g` | **verified** — `-g` / `--global` installs to user-level agent dirs ([vercel-labs/skills](https://github.com/vercel-labs/skills)). |
 | **Local dev** — edit dio macros with live symlinks | `./install.sh` | Symlinks each `skills/dio-*` into `$CURSOR_SKILLS_DIR` (default `~/.cursor/skills`). Override: `CURSOR_SKILLS_DIR=~/.cursor/skills ./install.sh`. |
@@ -78,9 +79,31 @@ cd dioilham-skills
 ./install.sh
 ```
 
+### Claude Code
+
+Run this inside Claude Code 2.1.275 or later:
+
+```text
+/plugin install dioilham-skills --marketplace Milkywayrules/dioilham-skills
+```
+
+From your shell, or on an older version:
+
+```bash
+claude plugin marketplace add Milkywayrules/dioilham-skills
+claude plugin install dioilham-skills@dioilham
+```
+
+To update, run `claude plugin update dioilham-skills@dioilham`. The plugin manifest sets no `version` on purpose: every commit on `main` counts as a new version, the same floating behavior as `npx skills add`.
+
+Install either the plugin or the `npx skills` copy for Claude Code, not both, or every macro shows up twice.
+
+To try local edits without installing, start Claude Code with `claude --plugin-dir /path/to/dioilham-skills` and run `/reload-plugins` after each change.
+
 ## Layout
 
 ```text
+.claude-plugin/                  # Claude Code plugin + marketplace manifests
 skills/                          # dio-* macros (committed)
 ├── dio-ok-i-go-with-your-recommendations/SKILL.md
 ├── dio-what-actionable-items-we-have/SKILL.md
