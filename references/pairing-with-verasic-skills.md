@@ -35,7 +35,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 **Boundaries**
 
 - Fusion is not verify-before-cite. Deep research is not multi-model opinion. See verasic-deep-research → `references/fusion-handoff.md` for the official research → fusion handoff (pin in [verasic-compat.yaml](../verasic-compat.yaml)).
-- dioilham macros do not mutate the repo. Switch to Agent mode (or implementer subagents) after `/dio-ok-i-go-with-your-recommendations`.
+- dioilham macros do not mutate the repo. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), after `/dio-ok-i-go-with-your-recommendations`.
 
 ## Pairing matrix
 
@@ -105,6 +105,13 @@ template: brief-research
 # or
 /dio-what-our-current-work-status
 ```
+
+## Claude Code
+
+Both repos also ship as Claude Code plugins, and every slash name above works there. Two differences:
+
+- **Fusion models** — Claude Code can only spawn Claude models, so replace the `models:` line in the recipes with Claude names, for example `models: opus, sonnet`.
+- **One slash per message** — the recipes list several slashes in order. Send each one as its own message.
 
 ## Suggested chains
 

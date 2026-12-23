@@ -1,0 +1,13 @@
+{
+  "name": "dioilham-skills",
+  "displayName": "dioilham skills",
+  "description": "Conversation macros with enforced response shapes: recap, decisions, open items, scope control, docs check, and prompt refinement.",
+  "author": {
+    "name": "Dio Ilham",
+    "url": "https://github.com/Milkywayrules"
+  },
+  "homepage": "https://github.com/Milkywayrules/dioilham-skills#readme",
+  "repository": "https://github.com/Milkywayrules/dioilham-skills",
+  "license": "MIT",
+  "keywords": ["conversation", "macros", "recap", "decisions", "prompting"]
+}

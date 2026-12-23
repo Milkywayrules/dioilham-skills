@@ -20,11 +20,21 @@ jobs:
       - name: Validate committed dio skills
         run: bash .github/scripts/validate-skills.sh
 
+  claude-plugin:
+    name: claude-plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Claude Code CLI (validation only, needs no login)
+        run: npm install --global @anthropic-ai/claude-code@2.1.357
+      - name: Validate manifests and skill frontmatter
+        run: claude plugin validate .
+
   ci:
     name: ci
-    needs: [skill-hygiene]
+    needs: [skill-hygiene, claude-plugin]
     runs-on: ubuntu-latest
     steps:
       - name: Summary
         run: |
-          echo "ci green — skill hygiene passed (skills/*/SKILL.md present; frontmatter name matches directory)"
+          echo "ci green — skill hygiene passed (skills/*/SKILL.md present; frontmatter name matches directory; Claude Code plugin valid)"
