@@ -49,7 +49,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 | After fusion or research | `/dio-what-actionable-items-we-have` | Turn deliverable into prioritized actions |
 | After fusion recommendation | `/dio-ok-i-go-with-your-recommendations` | Proceed without re-pitch |
 | Too many options | `/dio-stop-exploring-pick-one` | Force one pick |
-| Before commit | `/verasic-bugbot` then `/verasic-git-commits` | Review then commit hygiene |
+| Before commit | `/verasic-bugbot` then `/verasic-git-commits-audit` | Review then commit hygiene |
 
 ## Copy-paste recipes
 
@@ -95,7 +95,7 @@ template: brief-research
 
 ```text
 /verasic-bugbot
-/verasic-git-commits
+/verasic-git-commits-audit
 ```
 
 ### Long thread checkpoint
