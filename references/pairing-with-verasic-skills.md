@@ -35,7 +35,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 **Boundaries**
 
 - Fusion is not verify-before-cite. Deep research is not multi-model opinion. See verasic-deep-research → `references/fusion-handoff.md` for the official research → fusion handoff (pin in [verasic-compat.yaml](../verasic-compat.yaml)).
-- dioilham macros do not mutate the repo. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), after `/dio-ok-i-go-with-your-recommendations`.
+- dioilham macros only talk, except `/dio-ok-i-go-with-your-recommendations`: it carries out the plan, so it can change the repo. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), before you send it.
 
 ## Pairing matrix
 

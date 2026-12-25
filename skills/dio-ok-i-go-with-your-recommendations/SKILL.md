@@ -10,4 +10,5 @@ Treat this invocation as: the user accepts your latest recommendations and wants
 - Execute the recommendations you already made in this conversation.
 - If multiple recommendations exist, use the most recent and name which one you are executing.
 - If recommendations were ambiguous, pick the clearest prior plan, state the one assumption, then proceed.
+- Still pause before anything irreversible or outward-facing that the recommendation did not name: deleting data, force-pushing, publishing, sending, paying. Do everything else first, then ask about that one step.
 - Respect workspace orchestrator rules when project rules (e.g. AGENTS.md) require delegating implementation to subagents.

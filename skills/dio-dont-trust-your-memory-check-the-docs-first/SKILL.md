@@ -14,16 +14,16 @@ Skip for: code already in the workspace, pure opinion, or conversation recap mac
 
 ## Process
 
-1. **Name the claim** — one sentence you were about to assert.
-2. **Verify** — `Read` in-repo docs or `WebFetch` / search official source once. Do not chain guesses.
-3. **Answer with a label:**
+1. **Name the claims** — the one the user gave with the command, else up to 5 external facts the current plan depends on.
+2. **Verify each** — `Read` in-repo docs or `WebFetch` / search official source once. Do not chain guesses.
+3. **Label each:**
    - **verified** — cite URL or file path (one line)
    - **unverified** — say what you tried; do not state as fact
    - **memory — not checked** — only if the user explicitly asked to skip lookup
 
 ## Output shape
 
-Reply with **only**:
+Reply with **only** this, repeated per claim:
 
 ## claim
 <what was at risk of being wrong>
