@@ -29,13 +29,14 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 | Assumptions | `/dio-what-assumptions-are-we-running-on` | — | Explicit priors |
 | Defer | `/dio-park-this-for-later-with-enough-context` | — | Park tangents |
 | Deltas | `/dio-summarize-only-the-deltas-since-last-checkpoint` | — | Incremental recap |
+| Upkeep | `/dio-level-up-everything-we-have` | — | Improve existing assets and extract reusable ones, after approval |
 | Review | — | `/verasic-bugbot` | Pre-commit diff review |
 | Commits | — | `/verasic-git-commits-convention`, `/verasic-git-commits-audit` | Message convention + audit |
 
 **Boundaries**
 
 - Fusion is not verify-before-cite. Deep research is not multi-model opinion. See verasic-deep-research → `references/fusion-handoff.md` for the official research → fusion handoff (pin in [verasic-compat.yaml](../verasic-compat.yaml)).
-- dioilham macros do not mutate the repo. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), after `/dio-ok-i-go-with-your-recommendations`.
+- dioilham macros do not mutate the repo, except `/dio-level-up-everything-we-have`, which applies the items you approve. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), after `/dio-ok-i-go-with-your-recommendations` or before you approve items from `/dio-level-up-everything-we-have`.
 
 ## Pairing matrix
 
@@ -49,6 +50,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 | After fusion or research | `/dio-what-actionable-items-we-have` | Turn deliverable into prioritized actions |
 | After fusion recommendation | `/dio-ok-i-go-with-your-recommendations` | Proceed without re-pitch |
 | Too many options | `/dio-stop-exploring-pick-one` | Force one pick |
+| After `/dio-level-up-everything-we-have` changes code | `/verasic-bugbot` | Review the applied changes before commit |
 | Before commit | `/verasic-bugbot` then `/verasic-git-commits-audit` | Review then commit hygiene |
 
 ## Copy-paste recipes

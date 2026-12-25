@@ -22,6 +22,7 @@ Personal slash skills for Cursor and Claude Code — conversation shortcuts with
 | `/dio-no-new-options` | Freeze scope — refine current plan only |
 | `/dio-dont-trust-your-memory-check-the-docs-first` | Verify external facts from official sources |
 | `/dio-refine-prompt` | Refine a rough prompt for a downstream coding agent (light / rich / max) |
+| `/dio-level-up-everything-we-have` | Improve everything we have and extract reusable lessons — ranked proposal, then changes after approval |
 
 Type `/dio-` in the slash picker to browse all macros. In Claude Code the full name is `/dioilham-skills:dio-…`; the short `/dio-…` form works too, unless another command already uses that name.
 
@@ -35,6 +36,18 @@ build a CLI that validates yaml character specs and prints fusion lineage — sh
 
 <copy the final fenced prompt into a new agent chat>
 ```
+
+### Example — level up a project after a long stretch of work
+
+```text
+/dio-level-up-everything-we-have
+
+<agent inspects everything, asks first if blocked, then ranks its recommendations>
+
+do 1, 2 and 5
+```
+
+Add a number to cap the subagents (`/dio-level-up-everything-we-have 2`), or text to narrow the scope (`/dio-level-up-everything-we-have docs only`).
 
 ## Pairing with Verasic skills
 
@@ -118,7 +131,8 @@ skills/                          # dio-* macros (committed)
 ├── dio-one-breath-recap/SKILL.md
 ├── dio-no-new-options/SKILL.md
 ├── dio-dont-trust-your-memory-check-the-docs-first/SKILL.md
-└── dio-refine-prompt/SKILL.md
+├── dio-refine-prompt/SKILL.md
+└── dio-level-up-everything-we-have/SKILL.md
 .cursor/                         # Cursor harness (gitignored; from verasic-init)
 .agents/skills/                  # Verasic skills (gitignored; from npx skills add)
 references/

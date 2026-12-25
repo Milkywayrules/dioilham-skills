@@ -1,0 +1,115 @@
+---
+name: dio-level-up-everything-we-have
+description: Improve everything we already have and extract reusable lessons from our work into skills, agents, rules, hooks, and more. Ranked proposal first, changes only after approval.
+argument-hint: "[max subagents] [focus]"
+disable-model-invocation: true
+---
+
+Based on everything we have been through, worked on, and learned so far, do two things:
+
+- **Improve** what we already have: sync, align, revisit, reconsider, rethink, adjust, upgrade, refactor, rename, move, or remove, wherever that makes it better.
+- **Extract** what is worth reusing, into an existing asset or a new one.
+
+Propose first. **Create, change, move, or delete nothing until the user approves.**
+
+## Invoke
+
+```text
+/dio-level-up-everything-we-have [max subagents] [focus]
+```
+
+| Input | Meaning |
+| --- | --- |
+| *(empty)* | Everything, with as many subagents as the work needs |
+| `2` or `max 2 subagents` | At most 2 subagents in total, across all phases |
+| `0` or `no subagents` | Do all the work yourself |
+| any other text, e.g. `docs only` | Limit the scope to that focus |
+
+## Scope
+
+- **Improve:** docs, skills, code, naming, artifacts, files, folders, references, Mermaid diagrams, and anything relevant the user did not think of.
+- **Extract from:** any source you can access, including this conversation and everything above.
+- **Edit the source, not a copy.** Installed or generated copies, such as plugin caches, get overwritten. If the source is out of reach, say where the change belongs.
+
+## Subagents
+
+Use a large swarm for the heavy work: inspecting assets, gathering evidence, applying approved changes, and checking results.
+
+- With no limit given, use as many as the work needs. Do not hold back when more would help.
+- A given number is a hard cap on the total for the whole run, not per phase or at one time. Subagents of subagents count too.
+- Run independent work in parallel. Never let two subagents edit the same file at the same time.
+- They may not see this conversation. Give each one the history it needs, a clear scope, and the no-changes-before-approval rule.
+- Check their findings yourself. The recommendations and the ranking are your job.
+- If the host has no subagents, do the work yourself.
+
+## Phase 1: analyze
+
+Review the history and inspect the current state. Look for:
+
+- anything inconsistent, outdated, duplicated, broken, misplaced, badly named, or no longer needed
+- decisions and lessons that existing assets do not reflect yet
+- workflows, knowledge, preferences, and pitfalls worth reusing
+- past decisions that no longer make sense; challenge them, and explain why
+
+If there is too much for one pass, start with what matters most and list what remains.
+
+## Phase 2: ask if blocked
+
+If you need the user's input before you can decide what to recommend, reply with **only** numbered questions, then stop and wait. No partial recommendations. Do not ask what you can find out yourself.
+
+## Phase 3: propose
+
+Reply with:
+
+```markdown
+## verdict
+<is there anything worth doing, and how much>
+
+## recommendations
+### 1. <title>
+- **type:** improve | extract
+- **target:** <affected files or assets, or the new asset>
+- **action:** <exactly what will change>
+- **evidence:** <file and line, or the moment in our work>
+- **why:** <why it is worth doing, and why it ranks here>
+
+## not covered
+- <what you could not access, check, or finish>
+
+## need from you
+<which numbers to approve, plus any other decision>
+```
+
+- One list for both types, ranked from most to least recommended.
+- For an extraction, prefer updating an existing asset. Otherwise pick the best form and say why:
+
+| Form | Fits |
+| --- | --- |
+| skill | a repeatable workflow or know-how, loaded when relevant |
+| agent | a specialized role that needs its own context or limited tools |
+| rule | a standing instruction that always applies within its scope |
+| hook | an action that must run on an event, without relying on the model's memory |
+| plugin | several of these that belong together and get installed as one |
+| protocol | a shared procedure that several skills or agents follow |
+| other | anything else; name it |
+
+- Omit `## not covered` when empty.
+- If nothing is worth doing, give only the verdict and, if needed, `## not covered`. Then stop.
+
+## Phase 4: execute
+
+Once the user approves:
+
+1. Apply only the approved items. A general "go ahead" approves the whole list.
+2. Update every reference affected by a rename, move, or removal.
+3. Check that everything is still consistent and working, using the project's own checks where they exist.
+4. Reply with `## changed`, `## skipped`, and `## failed or unverified`. Omit empty sections.
+
+If you find something new along the way, propose it. Do not add it to the approved work.
+
+## Hard rules
+
+- Be honest. Leave alone what is already good, and never pad the list. If there is a lot, cover all of it.
+- Base every recommendation on evidence. Never invent events, problems, or lessons.
+- If the conversation is new, summarized, or cut off, say so and rely on what you can inspect.
+- Follow the project's own rules. Approval covers the listed changes, not a commit, push, or publish, unless the item says so.
