@@ -24,12 +24,13 @@ Propose first. **Create, change, move, or delete nothing until the user approves
 | `0` or `no subagents` | Do all the work yourself |
 | any other text, e.g. `docs only` | Limit the scope to that focus |
 
-If you loaded this skill yourself, take the cap and focus from the user's message. The task they asked for sets the scope; do not widen it.
+If the user did not type the slash command and you loaded this skill yourself, confirm before anything else. Take the focus and cap from their message without widening it, then reply with **only** the scope you would cover, the number of subagents you expect to use, and a request for a go-ahead. Stop and wait. Inspect nothing and start no subagents until they agree. That go-ahead starts the analysis; it does not approve any changes.
 
 ## Scope
 
+- **Where:** this project, its own agent setup (rules, skills, agents, hooks), and anything we made or changed in this conversation. Do not search the home folder, other projects, or old transcripts unless the user asks.
 - **Improve:** docs, skills, code, naming, artifacts, files, folders, references, Mermaid diagrams, and anything relevant the user did not think of.
-- **Extract from:** any source you can access, including this conversation and everything above.
+- **Extract from:** any source you can access, including this conversation, within the same limits.
 - **Edit the source, not a copy.** Installed or generated copies, such as plugin caches, get overwritten. If the source is out of reach, say where the change belongs.
 
 ## Subagents
@@ -73,6 +74,7 @@ Reply with:
 - **action:** <exactly what will change>
 - **evidence:** <file and line, or the moment in our work>
 - **why:** <why it is worth doing, and why it ranks here>
+- **risk:** <what would be lost or hard to undo>
 
 ## not covered
 - <what you could not access, check, or finish>
@@ -81,6 +83,7 @@ Reply with:
 <which numbers to approve, plus any other decision>
 ```
 
+- Add **risk** only to items that delete something or are hard to undo. Omit it everywhere else.
 - One list for both types, ranked from most to least recommended.
 - For an extraction, prefer updating an existing asset. Otherwise pick the best form and say why:
 
@@ -101,7 +104,7 @@ Reply with:
 
 Once the user approves:
 
-1. Apply only the approved items. A general "go ahead" approves the whole list.
+1. Apply only the approved items. A general "go ahead", including `/dio-ok-i-go-with-your-recommendations`, approves every item without a **risk** line. An item with one needs its own yes, by number or by name; list any you held back under `## skipped`.
 2. Update every reference affected by a rename, move, or removal.
 3. Check that everything is still consistent and working, using the project's own checks where they exist.
 4. Reply with `## changed`, `## skipped`, and `## failed or unverified`. Omit empty sections.
