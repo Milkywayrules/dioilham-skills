@@ -47,7 +47,7 @@ build a CLI that validates yaml character specs and prints fusion lineage — sh
 do 1, 2 and 5
 ```
 
-Add a number to cap the subagents (`/dio-level-up-everything-we-have 2`), or text to narrow the scope (`/dio-level-up-everything-we-have docs only`).
+Add a number to cap the subagents (`/dio-level-up-everything-we-have 2`), or text to narrow the scope (`/dio-level-up-everything-we-have docs only`). This is the one macro an agent may also start on its own, when you ask for this kind of work in plain words.
 
 ## Pairing with Verasic skills
 

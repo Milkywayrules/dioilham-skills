@@ -1,8 +1,7 @@
 ---
 name: dio-level-up-everything-we-have
-description: Improve everything we already have and extract reusable lessons from our work into skills, agents, rules, hooks, and more. Ranked proposal first, changes only after approval.
+description: Improve everything we already have and extract reusable lessons from our work into skills, agents, rules, hooks, and more. Ranked proposal first, changes only after approval. Use when the user asks to sync, align, clean up, or level up the whole project or setup, or to extract what we learned into reusable assets. Not for a single fix, refactor, or code review.
 argument-hint: "[max subagents] [focus]"
-disable-model-invocation: true
 ---
 
 Based on everything we have been through, worked on, and learned so far, do two things:
@@ -24,6 +23,8 @@ Propose first. **Create, change, move, or delete nothing until the user approves
 | `2` or `max 2 subagents` | At most 2 subagents in total, across all phases |
 | `0` or `no subagents` | Do all the work yourself |
 | any other text, e.g. `docs only` | Limit the scope to that focus |
+
+If you loaded this skill yourself, take the cap and focus from the user's message. The task they asked for sets the scope; do not widen it.
 
 ## Scope
 
