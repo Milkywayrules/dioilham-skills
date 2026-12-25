@@ -29,6 +29,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 | Assumptions | `/dio-what-assumptions-are-we-running-on` | — | Explicit priors |
 | Defer | `/dio-park-this-for-later-with-enough-context` | — | Park tangents |
 | Deltas | `/dio-summarize-only-the-deltas-since-last-checkpoint` | — | Incremental recap |
+| Proof | `/dio-prove-it` | — | Evidence for a "done" claim |
 | Review | — | `/verasic-bugbot` | Pre-commit diff review |
 | Commits | — | `/verasic-git-commits-convention`, `/verasic-git-commits-audit` | Message convention + audit |
 
