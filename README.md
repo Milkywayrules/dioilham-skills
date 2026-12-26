@@ -21,6 +21,7 @@ Personal slash skills for Cursor and Claude Code — conversation shortcuts with
 | `/dio-one-breath-recap` | Four-line ultra-short recap |
 | `/dio-no-new-options` | Freeze scope — refine current plan only |
 | `/dio-dont-trust-your-memory-check-the-docs-first` | Verify external facts from official sources |
+| `/dio-prove-it` | Prove the last "done" claim with evidence gathered now |
 | `/dio-refine-prompt` | Refine a rough prompt for a downstream coding agent (light / rich / max) |
 
 Type `/dio-` in the slash picker to browse all macros. In Claude Code the full name is `/dioilham-skills:dio-…`; the short `/dio-…` form works too, unless another command already uses that name.
@@ -118,6 +119,7 @@ skills/                          # dio-* macros (committed)
 ├── dio-one-breath-recap/SKILL.md
 ├── dio-no-new-options/SKILL.md
 ├── dio-dont-trust-your-memory-check-the-docs-first/SKILL.md
+├── dio-prove-it/SKILL.md
 └── dio-refine-prompt/SKILL.md
 .cursor/                         # Cursor harness (gitignored; from verasic-init)
 .agents/skills/                  # Verasic skills (gitignored; from npx skills add)
