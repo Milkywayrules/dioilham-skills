@@ -16,7 +16,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 
 | Layer | dioilham macro | Verasic skill | Role |
 | --- | --- | --- | --- |
-| Quick verify | `/dio-dont-trust-your-memory-check-the-docs-first` | — | One external claim, one source check |
+| Quick verify | `/dio-dont-trust-your-memory-check-the-docs-first` | — | Up to five external claims, one source check each |
 | Prompt prep | `/dio-refine-prompt` | — | Refine rough draft into copy-paste agent prompt (light / rich / max) |
 | Deep verify | — | `/verasic-deep-research` | Ledger, tiers, confidence, drill-down |
 | Perspectives | — | `/verasic-fusion` | Multi-model exploration (readonly) |
@@ -30,13 +30,14 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 | Defer | `/dio-park-this-for-later-with-enough-context` | — | Park tangents |
 | Deltas | `/dio-summarize-only-the-deltas-since-last-checkpoint` | — | Incremental recap |
 | Proof | `/dio-prove-it` | — | Evidence for a "done" claim |
+| Project upkeep | — | `/verasic-improve-and-extract` | Ranked proposal to improve the project and its agent setup, and to extract reusable lessons |
 | Review | — | `/verasic-bugbot` | Pre-commit diff review |
 | Commits | — | `/verasic-git-commits-convention`, `/verasic-git-commits-audit` | Message convention + audit |
 
 **Boundaries**
 
 - Fusion is not verify-before-cite. Deep research is not multi-model opinion. See verasic-deep-research → `references/fusion-handoff.md` for the official research → fusion handoff (pin in [verasic-compat.yaml](../verasic-compat.yaml)).
-- dioilham macros only talk, except `/dio-ok-i-go-with-your-recommendations`: it carries out the plan, so it can change the repo. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), before you send it.
+- dioilham macros only talk, with two exceptions. `/dio-prove-it` runs checks and leaves the project as it is. `/dio-ok-i-go-with-your-recommendations` carries out the plan, so it can change the repo. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), before you send it.
 
 ## Pairing matrix
 
@@ -49,6 +50,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 | After fusion | `/dio-what-did-we-decide-and-why` | Capture settled vs rejected |
 | After fusion or research | `/dio-what-actionable-items-we-have` | Turn deliverable into prioritized actions |
 | After fusion recommendation | `/dio-ok-i-go-with-your-recommendations` | Proceed without re-pitch |
+| After an improve-and-extract proposal | `/dio-ok-i-go-with-your-recommendations` | Approves the items without a **risk** line. Approve the risky ones by number |
 | Too many options | `/dio-stop-exploring-pick-one` | Force one pick |
 | Before commit | `/verasic-bugbot` then `/verasic-git-commits-audit` | Review then commit hygiene |
 
