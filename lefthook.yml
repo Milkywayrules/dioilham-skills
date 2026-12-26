@@ -4,6 +4,9 @@
 # commit-msg: .agents/skills/verasic-git-commits-convention/hooks/commit-msg via
 #   .agents/skills/verasic-github-governance/scripts/wire-hooks.sh (not a repo-root script)
 
+# fail loudly when lefthook is missing, instead of skipping every hook
+assert_lefthook_installed: true
+
 pre-commit:
   commands:
     governance-pre-commit:

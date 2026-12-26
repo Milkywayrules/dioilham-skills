@@ -22,4 +22,5 @@ Rules:
 - One line per bullet.
 - Omit empty sections.
 - "Done" means this conversation/thread only.
-- Do not start new repo exploration unless a section would be misleadingly empty.
+- Before listing code work as done, run `git status -sb` and `git log --oneline -5`; mark anything unchecked "as reported".
+- No other repo exploration unless a section would be misleadingly empty.

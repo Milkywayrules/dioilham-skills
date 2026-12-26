@@ -52,6 +52,23 @@ for dir in "${skill_dirs[@]}"; do
     echo "ERROR: $skill_file name '$name' != directory '$slug'"
     errors=$((errors + 1))
   fi
+
+  front="$(awk 'NR == 1 && !/^---$/ { exit } /^---$/ { n++; next } n == 1 { print }' "$skill_file")"
+  body="$(awk '/^---$/ && n < 2 { n++; next } n >= 2 { print }' "$skill_file")"
+
+  if ! grep -qE '^description:[[:space:]]*[^[:space:]]' <<<"$front"; then
+    echo "ERROR: $skill_file missing frontmatter description:"
+    errors=$((errors + 1))
+  fi
+  # macros run when typed, never because a model thinks they fit
+  if ! grep -qE '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' <<<"$front"; then
+    echo "ERROR: $skill_file missing disable-model-invocation: true"
+    errors=$((errors + 1))
+  fi
+  if ! grep -q '[^[:space:]]' <<<"$body"; then
+    echo "ERROR: $skill_file has no body after the closing ---"
+    errors=$((errors + 1))
+  fi
 done
 
 count="${#skill_dirs[@]}"

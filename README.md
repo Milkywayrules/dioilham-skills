@@ -8,7 +8,7 @@ Personal slash skills for Cursor and Claude Code — conversation shortcuts with
 
 | Slash | Purpose |
 | --- | --- |
-| `/dio-ok-i-go-with-your-recommendations` | Proceed with prior recommendations — no re-pitch |
+| `/dio-ok-i-go-with-your-recommendations` | Proceed with prior recommendations — no re-pitch, but a pause before unnamed irreversible steps |
 | `/dio-what-actionable-items-we-have` | Open items grouped by P0 / P1 / P2 |
 | `/dio-what-our-current-work-status` | Snapshot: in progress / blocked / done / next |
 | `/dio-what-did-we-decide-and-why` | Decisions, rejected options, rationale |
@@ -63,7 +63,7 @@ Canonical source of truth for dio macros is committed **`skills/`** only. Pick t
 | **Consumer** — Claude Code plugin | `/plugin install dioilham-skills --marketplace Milkywayrules/dioilham-skills` | See [Claude Code](#claude-code). |
 | **Consumer** — use macros in your project | `npx skills add Milkywayrules/dioilham-skills` | Project-local install (default). Public GitHub repo + `skills/` layout — discoverable by the skills CLI with no separate publish step. |
 | **Consumer** — global install | `npx skills add Milkywayrules/dioilham-skills -g` | **verified** — `-g` / `--global` installs to user-level agent dirs ([vercel-labs/skills](https://github.com/vercel-labs/skills)). |
-| **Local dev** — edit dio macros with live symlinks | `./install.sh` | Symlinks each `skills/dio-*` into `$CURSOR_SKILLS_DIR` (default `~/.cursor/skills`). Override: `CURSOR_SKILLS_DIR=~/.cursor/skills ./install.sh`. |
+| **Local dev** — edit dio macros with live symlinks | `./install.sh` | Symlinks each `skills/dio-*` into `$CURSOR_SKILLS_DIR` (default `~/.cursor/skills`). Override: `CURSOR_SKILLS_DIR=~/.cursor/skills ./install.sh`. Undo: `./install.sh --uninstall`. |
 | **Contributor** — hooks, governance, commit-msg | See [CONTRIBUTING.md](CONTRIBUTING.md) | Install Verasic harness + `bun install && bunx lefthook install`. Do **not** run `npx skills add Milkywayrules/dioilham-skills` inside this source repo. |
 
 ```bash
