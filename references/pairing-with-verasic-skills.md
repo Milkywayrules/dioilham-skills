@@ -27,7 +27,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 | Proceed | `/dio-ok-i-go-with-your-recommendations` | — | Execute prior recs |
 | Scope | `/dio-stop-exploring-pick-one`, `/dio-no-new-options` | — | Stop option sprawl |
 | Assumptions | `/dio-what-assumptions-are-we-running-on` | — | Explicit priors |
-| Defer | `/dio-park-this-for-later-with-enough-context` | — | Park tangents |
+| Defer, or continue in a new chat | `/dio-handoff`, `/dio-resume` | — | Work state in a file, checked against git on resume |
 | Deltas | `/dio-summarize-only-the-deltas-since-last-checkpoint` | — | Incremental recap |
 | Proof | `/dio-prove-it` | — | Evidence for a "done" claim |
 | Project upkeep | — | `/verasic-improve-and-extract` | Ranked proposal to improve the project and its agent setup, and to extract reusable lessons |
@@ -37,7 +37,7 @@ After `npx skills add Milkywayrules/verasic-skills`, read each installed skill's
 **Boundaries**
 
 - Fusion is not verify-before-cite. Deep research is not multi-model opinion. See verasic-deep-research → `references/fusion-handoff.md` for the official research → fusion handoff (pin in [verasic-compat.yaml](../verasic-compat.yaml)).
-- dioilham macros only talk, with two exceptions. `/dio-prove-it` runs checks and leaves the project as it is. `/dio-ok-i-go-with-your-recommendations` carries out the plan, so it can change the repo. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), before you send it.
+- dioilham macros only talk, with these exceptions. `/dio-handoff` writes one note to `.dio/handoffs/`, which git ignores. `/dio-resume` goes on with the work in that note. `/dio-prove-it` runs checks and leaves the project as it is. `/dio-ok-i-go-with-your-recommendations` carries out the plan, so it can change the repo. Switch to Agent mode in Cursor, or leave plan mode in Claude Code (or use implementer subagents), before you send it.
 
 ## Pairing matrix
 
@@ -99,6 +99,14 @@ template: brief-research
 ```text
 /verasic-bugbot
 /verasic-git-commits-audit
+```
+
+### Long thread, fresh chat
+
+```text
+/dio-handoff
+# in the new chat
+/dio-resume
 ```
 
 ### Long thread checkpoint
