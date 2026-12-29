@@ -15,7 +15,8 @@ Personal slash skills for Cursor and Claude Code — conversation shortcuts with
 | `/dio-what-is-still-open-or-unresolved` | Open questions, blockers, deferrals |
 | `/dio-stop-exploring-pick-one` | Force one pick when options keep looping |
 | `/dio-what-assumptions-are-we-running-on` | Assumption inventory with confidence |
-| `/dio-park-this-for-later-with-enough-context` | Park a tangent with resume context |
+| `/dio-handoff` | Save the work, or one side topic, to a file for a fresh chat |
+| `/dio-resume` | Continue from that file, after checking what changed since |
 | `/dio-i-changed-my-mind` | Supersede a prior decision cleanly |
 | `/dio-summarize-only-the-deltas-since-last-checkpoint` | Incremental recap since last checkpoint |
 | `/dio-one-breath-recap` | Four-line ultra-short recap |
@@ -36,6 +37,17 @@ build a CLI that validates yaml character specs and prints fusion lineage — sh
 
 <copy the final fenced prompt into a new agent chat>
 ```
+
+### Example — stop today, continue in a fresh chat
+
+```text
+/dio-handoff
+
+<new chat, same project>
+/dio-resume
+```
+
+The note goes to `.dio/handoffs/` in your project, which git ignores. Claude Code's own `/resume` reopens the old chat with its whole history; this starts clean and brings only what matters. `/dio-handoff <side topic>` replaces the former `/dio-park-this-for-later-with-enough-context`.
 
 ## Pairing with Verasic skills
 
@@ -113,7 +125,8 @@ skills/                          # dio-* macros (committed)
 ├── dio-what-is-still-open-or-unresolved/SKILL.md
 ├── dio-stop-exploring-pick-one/SKILL.md
 ├── dio-what-assumptions-are-we-running-on/SKILL.md
-├── dio-park-this-for-later-with-enough-context/SKILL.md
+├── dio-handoff/SKILL.md
+├── dio-resume/SKILL.md
 ├── dio-i-changed-my-mind/SKILL.md
 ├── dio-summarize-only-the-deltas-since-last-checkpoint/SKILL.md
 ├── dio-one-breath-recap/SKILL.md
